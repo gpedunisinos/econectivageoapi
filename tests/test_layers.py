@@ -23,6 +23,8 @@ def test_catalog_reports_only_configured_layers_as_available() -> None:
     assert layers["vegetation"].min_zoom == 7
     assert layers["elevation"].min_zoom == 7
     assert layers["slope"].min_zoom == 7
+    assert layers["hydrography"].min_zoom == 10
+    assert layers["population-density"].min_zoom == 10
 
 
 def test_catalog_exposes_png_templates_for_all_layers() -> None:

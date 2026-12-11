@@ -84,3 +84,38 @@ def test_raster_below_minimum_zoom_returns_transparent_without_rendering(monkeyp
     assert response.status_code == 200
     assert response.headers["content-type"] == "image/png"
     get_settings.cache_clear()
+
+
+def test_detailed_vectors_skip_database_below_zoom_10(monkeypatch) -> None:
+    from app.services.vector_raster_tiles import VectorRasterTileService
+
+    monkeypatch.setenv("API_TOKEN", "test-token")
+    monkeypatch.setenv("HYDROGRAPHY_ENABLED", "true")
+    monkeypatch.setenv("POPULATION_ENABLED", "true")
+    get_settings.cache_clear()
+    calls = []
+
+    def render(self, layer_id, z, x, y):
+        calls.append((layer_id, z))
+        from app.services.tiles import transparent_tile
+        return transparent_tile()
+
+    monkeypatch.setattr(VectorRasterTileService, "render", render)
+    client = TestClient(app)
+    for layer in ("hydrography", "population-density"):
+        for z in (4, 7, 9):
+            response = client.get(
+                f"/tiles/{layer}/{z}/1/1.png",
+                headers={"Authorization": "Bearer test-token"},
+            )
+            assert response.status_code == 200
+            assert response.headers["content-type"] == "image/png"
+        assert calls == []
+        response = client.get(
+            f"/tiles/{layer}/10/365/600.png",
+            headers={"Authorization": "Bearer test-token"},
+        )
+        assert response.status_code == 200
+        assert calls == [(layer, 10)]
+        calls.clear()
+    get_settings.cache_clear()

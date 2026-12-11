@@ -203,7 +203,7 @@ def build_layer_catalog(settings: Settings) -> list[LayerDefinition]:
             tile_format="png",
             tile_url="/tiles/hydrography/{z}/{x}/{y}.png",
             default_opacity=0.8,
-            min_zoom=4,
+            min_zoom=10,
             max_zoom=18,
             available=settings.hydrography_enabled,
             legend=[LegendItem(value="drainage", label="Drenagem", color="#2b8cbe")],
@@ -221,7 +221,7 @@ def build_layer_catalog(settings: Settings) -> list[LayerDefinition]:
             tile_format="png",
             tile_url="/tiles/population-density/{z}/{x}/{y}.png",
             default_opacity=0.55,
-            min_zoom=6,
+            min_zoom=10,
             max_zoom=16,
             available=settings.population_enabled,
             legend=[

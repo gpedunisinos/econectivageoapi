@@ -275,3 +275,7 @@ Fonte: <https://terrabrasilis.dpi.inpe.br/downloads/>.
 A implantação inicial inclui somente DETER Amazônia; não inclui PRODES, DETER
 Cerrado ou avisos em áreas de Não Floresta. Indicação de cobertura refere-se ao
 bioma; o produto é restrito às áreas de floresta monitoradas pelo DETER Amazônia.
+
+### Limite para camadas vetoriais detalhadas
+
+Hidrografia e densidade populacional são exibidas a partir do zoom 10. Abaixo disso, o endpoint de tiles retorna uma imagem transparente sem consultar ou rasterizar as geometrias. Biomas e os demais rasters preservam seus limites. O limite visual não altera as consultas pontuais do contexto ambiental.
